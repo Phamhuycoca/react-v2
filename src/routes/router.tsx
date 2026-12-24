@@ -45,6 +45,12 @@ export const router = createBrowserRouter([
                 children: [{ path: '/users', lazy: lazyPage(() => import('../pages/Users')) }],
               },
               {
+                element: <RequirePermission permission={PERMISSIONS.categoriesView} />,
+                children: [
+                  { path: '/categories', lazy: lazyPage(() => import('../pages/Categories')) },
+                ],
+              },
+              {
                 element: <RequirePermission permission={PERMISSIONS.productsView} />,
                 children: [{ path: '/products', lazy: lazyPage(() => import('../pages/Products')) }],
               },

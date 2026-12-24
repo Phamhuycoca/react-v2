@@ -15,6 +15,7 @@ export default function MainLayout() {
   const navigate = useNavigate()
   const user = useAppSelector(selectUser)
   const canViewUsers = useHasPermission(PERMISSIONS.usersView)
+  const canViewCategories = useHasPermission(PERMISSIONS.categoriesView)
   const canViewProducts = useHasPermission(PERMISSIONS.productsView)
   const canViewOrders = useHasPermission(PERMISSIONS.ordersView)
   const { message } = App.useApp()
@@ -45,6 +46,11 @@ export default function MainLayout() {
           {canViewUsers && (
             <NavLink to="/users" className={getLinkClass}>
               Người dùng
+            </NavLink>
+          )}
+          {canViewCategories && (
+            <NavLink to="/categories" className={getLinkClass}>
+              Danh mục
             </NavLink>
           )}
           {canViewProducts && (

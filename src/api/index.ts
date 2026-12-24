@@ -21,6 +21,14 @@ export {
 } from './products'
 export { onSessionExpired, restoreSession } from './refreshToken'
 export { loadCurrentUser } from './user'
+export {
+  createCategory,
+  deleteCategory,
+  getCategories,
+  updateCategory,
+  type Category,
+  type CategoryInput,
+} from './categories'
 export { getErrorMessage } from './getErrorMessage'
 export {
   createUser,

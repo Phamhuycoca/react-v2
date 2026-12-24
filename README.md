@@ -42,6 +42,17 @@ Lỗi 4xx (ở mọi API) nên kèm `{ message }` để hiện cho người dùn
 
 Bộ lọc nằm trên URL (`src/hooks/useListQuery.ts`) nên còn nguyên khi F5. Chế độ sáng/tối lưu trong `localStorage` (`src/theme/themeMode.ts`).
 
+## Quản lý danh mục
+
+Trang `/categories`, API trong `src/api/categories.ts`:
+
+| API | Quyền | Dữ liệu |
+| --- | --- | --- |
+| `GET /categories?page=1&page_size=10&search=` | `categories.view` | Trả `{ items: [{ id, name, description }], total }` |
+| `POST /categories` | `categories.create` | Gửi `{ name, description }` |
+| `PUT /categories/:id` | `categories.update` | Như trên |
+| `DELETE /categories/:id` | `categories.delete` | |
+
 ## Quản lý sản phẩm
 
 Trang `/products`, API trong `src/api/products.ts`:
