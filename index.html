@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>React + Ant Design</title>
+    <!-- Đặt nền tối trước khi app tải xong, tránh nháy trắng khi F5. Xem src/theme/themeMode.ts. -->
+    <style>
+      html[data-theme='dark'] {
+        background: #000;
+        color-scheme: dark;
+      }
+    </style>
+    <script>
+      if (localStorage.getItem('theme_mode') === 'dark') document.documentElement.dataset.theme = 'dark'
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
